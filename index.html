@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sign in" />
+  <title>Reception – Sign in / out</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+  </div>
+  <div class="app">
+    <header class="header">
+      <img src="entec-logo.png" alt="ENTEC Live" class="header-logo" />
+      <h1 class="hero-title">Sign <span class="title-highlight">In</span></h1>
+      <p class="date-display" id="dateDisplay"></p>
+      <a href="/manager" class="manager-link" id="managerLink">Manager login</a>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Staff or Visitors">
+      <button type="button" class="tab active" id="tabStaff" role="tab" aria-selected="true" data-tab="staff">Staff</button>
+      <button type="button" class="tab" id="tabVisitors" role="tab" aria-selected="false" data-tab="visitors">Visitors</button>
+    </nav>
+
+    <main class="main">
+      <!-- Staff panel -->
+      <section class="panel active" id="panelStaff" role="tabpanel" aria-labelledby="tabStaff">
+        <section class="section who-is-working">
+          <h2>Who’s working now</h2>
+          <div class="active-list" id="activeList">
+            <p class="empty-state" id="activeEmpty">No one clocked in.</p>
+          </div>
+        </section>
+        <section class="section staff-grid">
+          <h2>Staff</h2>
+          <div class="staff-actions">
+            <button type="button" class="btn btn-secondary" id="addStaffBtn">+ Add staff member</button>
+          </div>
+          <div class="staff-cards" id="staffCards"></div>
+          <p class="export-hint">Managers: <a href="/manager">log in</a> to download payroll timesheets.</p>
+        </section>
+      </section>
+
+      <!-- Visitors panel -->
+      <section class="panel" id="panelVisitors" role="tabpanel" aria-labelledby="tabVisitors" hidden>
+        <section class="section visitor-signin">
+          <h2>Visitor sign in</h2>
+          <p class="section-desc">For fire safety records. Sign visitors in when they arrive.</p>
+          <form id="visitorForm" class="visitor-form">
+            <label>
+              <span>Name</span>
+              <input type="text" id="visitorName" placeholder="Visitor name" required />
+            </label>
+            <label>
+              <span>Company (optional)</span>
+              <input type="text" id="visitorCompany" placeholder="Company name" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-large">Sign in</button>
+          </form>
+        </section>
+        <section class="section visitors-present">
+          <h2>Currently in the building</h2>
+          <div class="visitor-list" id="visitorList">
+            <p class="empty-state" id="visitorEmpty">No visitors signed in.</p>
+          </div>
+        </section>
+        <section class="section visitor-log">
+          <h2>Today’s visitor log</h2>
+          <div class="log-list visitor-log-list" id="visitorLogList">
+            <p class="empty-state" id="visitorLogEmpty">No visitor sign-ins today.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" id="addStaffModal">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      <h3>Add staff member</h3>
+      <label>
+        <span>Name</span>
+        <input type="text" id="newStaffName" placeholder="e.g. Jordan Smith" autocomplete="name" />
+      </label>
+      <label>
+        <span>Department</span>
+        <select id="newStaffDepartment">
+          <option value="Sound">Sound</option>
+          <option value="Lighting">Lighting</option>
+        </select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelAddBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmAddBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteModalOverlay" aria-hidden="true">
+    <div class="modal" id="deleteModal">
+      <button type="button" class="modal-close" id="deleteModalCloseBtn" aria-label="Close">×</button>
+      <h3>Remove staff member?</h3>
+      <p class="delete-modal-message" id="deleteModalMessage">Are you sure you want to remove this person?</p>
+      <label class="delete-confirm-checkbox">
+        <input type="checkbox" id="deleteConfirmCheckbox" />
+        <span>Yes, remove this staff member</span>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="deleteCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="deleteConfirmBtn" disabled>Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

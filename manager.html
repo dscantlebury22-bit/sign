@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manager portal – Time Tracker</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Tahoma, sans-serif; background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 35%, #c026d3 70%, #ec4899 100%); color: #fff; margin: 0; min-height: 100vh; padding: 20px; }
+    .manager-app { max-width: 560px; margin: 0 auto; }
+    .manager-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .manager-logo { height: 40px; width: auto; display: block; }
+    .manager-header h1 { font-size: 1.5rem; margin: 0; font-weight: 700; }
+    .back-link { color: #fff; text-decoration: none; padding: 8px 14px; background: rgba(255,255,255,0.15); border-radius: 10px; }
+    .back-link:hover { background: rgba(255,255,255,0.25); }
+    .login-form, .download-grid { background: rgba(255,255,255,0.12); border-radius: 16px; padding: 28px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); }
+    .login-form h2 { margin: 0 0 20px; }
+    .login-form label, .export-form label { display: block; margin-bottom: 16px; }
+    .login-form label span, .export-form label span { display: block; margin-bottom: 6px; color: rgba(255,255,255,0.85); }
+    input, select { width: 100%; max-width: 240px; padding: 12px; font-size: 1rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; color: #fff; }
+    .btn { display: inline-block; padding: 14px 24px; font-size: 1rem; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: #8b5cf6; color: #fff; }
+    .btn-primary:hover { background: #c026d3; }
+    .btn-secondary { background: rgba(255,255,255,0.2); color: #fff; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.3); }
+    .error { color: #fda4af; margin-top: 12px; }
+    .manager-intro { margin: 0 0 20px; color: rgba(255,255,255,0.85); }
+    .download-grid { display: grid; gap: 24px; }
+    .download-card h3 { margin: 0 0 8px; }
+    .download-card p { margin: 0 0 16px; color: rgba(255,255,255,0.85); font-size: 0.95rem; }
+    .export-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+    .export-form label { margin-bottom: 0; }
+    .export-form-dept { flex-direction: column; gap: 10px; margin-top: 12px; }
+    .export-form-inline { display: inline-block; }
+    .logout-wrap { margin-top: 24px; }
+    .hidden { display: none !important; }
+    .loading { color: rgba(255,255,255,0.85); }
+  </style>
+</head>
+<body>
+  <div class="manager-app">
+    <header class="manager-header">
+      <img src="/entec-logo.png" alt="ENTEC Live" class="manager-logo" />
+      <h1>Manager portal</h1>
+      <a href="/" class="back-link">← Reception</a>
+    </header>
+    <main class="manager-main">
+      <div id="loadingView" class="loading">Checking login…</div>
+
+      <div id="loginView" class="hidden">
+        <form id="loginForm" class="login-form" method="post" action="">
+          <h2>Manager login</h2>
+          <label>
+            <span>Password</span>
+            <input type="password" id="password" name="password" placeholder="Manager password" autocomplete="current-password" required />
+          </label>
+          <p id="loginError" class="error hidden"></p>
+          <button type="submit" class="btn btn-primary">Log in</button>
+        </form>
+      </div>
+
+      <div id="dashboardView" class="hidden">
+        <p class="manager-intro">Download timesheets for payroll and visitor logs for fire safety.</p>
+        <div class="download-grid">
+          <section class="download-card">
+            <h3>Staff timesheet (payroll)</h3>
+            <p>Monthly hours per staff member. Download by department to send to payroll.</p>
+            <label>
+              <span>Month</span>
+              <select id="monthSelect"></select>
+            </label>
+            <div class="export-form export-form-dept">
+              <button type="button" class="btn btn-primary btn-download-excel" data-department="Sound">Download Excel (Sound)</button>
+              <button type="button" class="btn btn-primary btn-download-excel" data-department="Lighting">Download Excel (Lighting)</button>
+            </div>
+          </section>
+          <section class="download-card">
+            <h3>Visitor log (fire safety)</h3>
+            <p>Who signed in/out and when. Use for fire safety records.</p>
+            <form method="get" action="/export/visitors" class="export-form" target="_blank">
+              <label><span>From</span><input type="date" name="from" id="dateFrom" /></label>
+              <label><span>To</span><input type="date" name="to" id="dateTo" /></label>
+              <button type="submit" class="btn btn-primary">Download Excel</button>
+            </form>
+          </section>
+        </div>
+        <p class="logout-wrap"><a href="/manager/logout" class="btn btn-secondary">Log out</a></p>
+      </div>
+    </main>
+  </div>
+  <script>
+    (function() {
+      var loadingView = document.getElementById('loadingView');
+      var loginView = document.getElementById('loginView');
+      var dashboardView = document.getElementById('dashboardView');
+      var loginForm = document.getElementById('loginForm');
+      var passwordInput = document.getElementById('password');
+      var loginError = document.getElementById('loginError');
+      var monthSelect = document.getElementById('monthSelect');
+      var dateFrom = document.getElementById('dateFrom');
+      var dateTo = document.getElementById('dateTo');
+
+      function show(view) {
+        loadingView.classList.add('hidden');
+        loginView.classList.add('hidden');
+        dashboardView.classList.add('hidden');
+        view.classList.remove('hidden');
+      }
+
+      function buildMonthSelect() {
+        var now = new Date();
+        var html = '';
+        for (var i = -2; i <= 10; i++) {
+          var d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+          var value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+          var label = d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+          var selected = i === 0 ? ' selected' : '';
+          html += '<option value="' + value + '"' + selected + '>' + label + '</option>';
+        }
+        monthSelect.innerHTML = html;
+      }
+
+      function downloadExcelForDept(department) {
+        var monthVal = monthSelect && monthSelect.value ? monthSelect.value : '';
+        if (!monthVal) return;
+        var url = '/export/excel?month=' + encodeURIComponent(monthVal) + '&department=' + encodeURIComponent(department);
+        window.open(url, '_blank');
+      }
+
+      function setTodayDates() {
+        var today = new Date().toISOString().slice(0, 10);
+        dateFrom.value = today;
+        dateTo.value = today;
+      }
+
+      function checkStatus() {
+        fetch('/api/manager/status', { credentials: 'same-origin' })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data.logged_in) {
+              buildMonthSelect();
+              setTodayDates();
+              show(dashboardView);
+            } else {
+              show(loginView);
+              passwordInput.focus();
+            }
+          })
+          .catch(function() {
+            loginError.textContent = 'Could not reach server.';
+            loginError.classList.remove('hidden');
+            show(loginView);
+          });
+      }
+
+      loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var password = passwordInput.value.trim();
+        if (!password) return;
+        loginError.classList.add('hidden');
+        fetch('/api/manager/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ password: password })
+        })
+          .then(function(r) {
+            if (r.ok) {
+              window.location.reload();
+            } else {
+              return r.json().then(function(data) {
+                loginError.textContent = data.error || 'Login failed';
+                loginError.classList.remove('hidden');
+              });
+            }
+          })
+          .catch(function() {
+            loginError.textContent = 'Network error.';
+            loginError.classList.remove('hidden');
+          });
+      });
+
+      document.querySelectorAll('.btn-download-excel').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var dept = this.getAttribute('data-department');
+          if (dept) downloadExcelForDept(dept);
+        });
+      });
+
+      checkStatus();
+    })();
+  </script>
+</body>
+</html>

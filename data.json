@@ -1,0 +1,128 @@
+{
+  "staff": [
+    {
+      "id": "s_1771531065659_r16g2dy9clp",
+      "name": "Dan Scantebury",
+      "department": "Sound"
+    },
+    {
+      "id": "s_1771531071934_8h350npxitm",
+      "name": "Tom Olorenshaw",
+      "department": "Sound"
+    },
+    {
+      "id": "s_1771531090597_nmgmg5iqzs",
+      "name": "Patch Cleaver",
+      "department": "Lighting"
+    }
+  ],
+  "entries": [
+    {
+      "duration": 252008,
+      "in": 1771513414090,
+      "out": 1771513666098,
+      "staffId": "s_1771513412890_oxpfkphu51n"
+    },
+    {
+      "duration": 671668,
+      "in": 1771513673013,
+      "out": 1771514344681,
+      "staffId": "s_1771513412890_oxpfkphu51n"
+    },
+    {
+      "duration": 6032,
+      "in": 1771514906554,
+      "out": 1771514912586,
+      "staffId": "s_1771514904794_ei3kik7mvng"
+    },
+    {
+      "duration": 95476,
+      "in": 1771514817990,
+      "out": 1771514913466,
+      "staffId": "s_1771514814208_dkagif3zku"
+    },
+    {
+      "duration": 110462,
+      "in": 1771514803536,
+      "out": 1771514913998,
+      "staffId": "s_1771513412890_oxpfkphu51n"
+    },
+    {
+      "duration": 2959,
+      "in": 1771515802350,
+      "out": 1771515805309,
+      "staffId": "s_1771513412890_oxpfkphu51n"
+    },
+    {
+      "duration": 1096,
+      "in": 1771517604331,
+      "out": 1771517605427,
+      "staffId": "s_1771517603467_0gsp6bwx8w9r"
+    },
+    {
+      "duration": 2476,
+      "in": 1771517624022,
+      "out": 1771517626498,
+      "staffId": "s_1771517621110_7tzhcwb7vy"
+    },
+    {
+      "duration": 2318,
+      "in": 1771517624667,
+      "out": 1771517626985,
+      "staffId": "s_1771517603467_0gsp6bwx8w9r"
+    },
+    {
+      "duration": 67283,
+      "in": 1771517757519,
+      "out": 1771517824802,
+      "staffId": "s_1771517756578_rcya0oqzh4"
+    },
+    {
+      "staffId": "s_1771531065659_r16g2dy9clp",
+      "in": 1771531103555,
+      "out": 1771531170704,
+      "duration": 67149
+    },
+    {
+      "staffId": "s_1771531071934_8h350npxitm",
+      "in": 1771531104134,
+      "out": 1771531171434,
+      "duration": 67300
+    }
+  ],
+  "active": {
+    "s_1771531090597_nmgmg5iqzs": {
+      "in": 1771531105488
+    }
+  },
+  "visits": [
+    {
+      "company": "Test",
+      "duration": 219182,
+      "id": "v_1771513440739_bdfc8025",
+      "in": 1771513440741,
+      "name": "Test",
+      "out": 1771513659923
+    },
+    {
+      "company": "Dan",
+      "duration": 11357253,
+      "id": "v_1771519899284_b3d9058a",
+      "in": 1771519899284,
+      "name": "Dave",
+      "out": 1771531256537
+    }
+  ],
+  "formerStaff": [
+    {
+      "id": "s_1771517756578_rcya0oqzh4",
+      "name": "dan",
+      "department": "Sound"
+    },
+    {
+      "id": "s_1771531079125_r3tzhwf4fs",
+      "name": "Patch Cleaver",
+      "department": "Sound"
+    }
+  ]
+}
